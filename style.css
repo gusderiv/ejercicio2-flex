@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    color: #0f0f0f;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    min-height:100vh;
+}
+
+main {
+    padding: 2.5rem 2rem;
+    flex-grow: 1;
+}
+
+header {
+
+    /*- &.hamburger → el propio elemento tiene esa clase.
+-       & .hamburger → un descendiente tiene esa clase.*/
+
+    background-color: #fff;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
+    width: 15rem;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 1rem;
+    padding: 0.5rem;
+    z-index: 10;
+
+    & .hamburger {
+    font-size: 1.6rem;
+    cursor: pointer;
+    display: none;
+    } 
+
+    & .titulo {
+    color: #0f0f0f;
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 1rem;
+    
+}
+
+}
+
+
+/* Para móvil */
+nav {
+    box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+& a {
+    color: #0f0f0f;
+    font-weight: 500;
+    display: block;
+    text-decoration: none;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    transition-duration: 0.2s;
+
+    &:hover{
+        background-color: #fee2e2;
+        color: #cc0000;
+    }
+    
+}
+& .suscripciones {
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    
+}
+
+& h2 {
+    font-size: 0.85rem;
+    color: #606060;
+    padding: 1rem;
+}
+
+}
+
+
+
+ @media (width<= 768px) {
+    body{
+        flex-direction: column;
+    }
+
+    header{
+        width: 100vw;
+        height: 4rem;
+        flex-direction: row;
+        align-content: start;
+        flex-wrap: wrap;
+        gap:0;
+        padding: 0;
+
+        & .hamburger{
+            display: flex;
+            align-items: center;
+            justify-content: center;/*ojo justify-items no funciona en flex*/
+            width: 4rem;
+            height: 4rem;
+        }
+
+        & .titulo{
+            width: calc(100% - 4rem);
+            height: 4rem;
+            padding: 1rem;
+        }
+        
+        &:hover{
+            nav{
+                transform: translate(0);
+                pointer-events: auto;
+            }
+        }
+    }
+
+    nav{
+        background-color: #ffffff;
+        width: 15rem;
+        min-height: calc(100vh - 4rem);
+        padding: 1rem;
+
+        /*estado inicial oculto*/
+        transform: translate(-100%);
+        pointer-events: none;
+
+        transition: transform 0.3s ease;
+
+        
+
+    }
+
+
+       
+
+    }
+
+
+
+
